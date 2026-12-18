@@ -1028,18 +1028,18 @@ def sort_signals_inplace(items: list[dict], is_buy: bool) -> None:
         )
 
 
-def build_chart_url(ticker: str) -> str:
-    """根據設定生成港股對應平台 K 線圖網址（富途自動補零至 5 位數加 -HK）"""
-    provider = CHART_LINK_PROVIDER.lower()
+def build_chart_url(ticker: str, provider: str | None = None) -> str:
+    """根據設定生成港股對應平台 K 線圖網址（富途自動補零至 5 位數加 -HK；TradingView 去前導零用 HKEX-代號）"""
+    target_provider = (provider or CHART_LINK_PROVIDER).lower()
     raw_code = ticker.upper().removesuffix(".HK")
 
-    if provider == "futunn":
+    if target_provider == "futunn":
         ft_code = raw_code.zfill(5) if raw_code.isdigit() else raw_code
         return f"https://www.futunn.com/hk/stock/{quote(ft_code, safe='')}-HK"
-    if provider == "tradingview":
+    if target_provider == "tradingview":
         tv_code = str(int(raw_code)) if raw_code.isdigit() else raw_code
         return f"https://www.tradingview.com/symbols/HKEX-{quote(tv_code, safe='')}/"
-    if provider == "yahoo":
+    if target_provider == "yahoo":
         return f"https://finance.yahoo.com/chart/{quote(ticker, safe='')}"
     return ""
 
@@ -1049,6 +1049,16 @@ def format_ticker_link(ticker: str) -> str:
     if not url:
         return f"**{ticker}**"
     return f"**[{ticker}]({url})**"
+
+
+def format_name_tv_link(ticker: str, name: str) -> str:
+    """將股票中文名包裝為 TradingView 超連結"""
+    if not name:
+        return ""
+    tv_url = build_chart_url(ticker, provider="tradingview")
+    if not tv_url:
+        return name
+    return f"[{name}]({tv_url})"
 
 
 def truncate_text(text: str, max_len: int = MAX_INDUSTRY_CHARS) -> str:
@@ -1107,7 +1117,7 @@ def format_stock_card(s: dict, is_buy: bool, include_sector: bool = False) -> st
         or HK_ZH_NAMES.get(ticker)
         or (EXTRA_TICKERS.get(ticker) if ticker in EXTRA_TICKERS else "")
     )
-    title_name = f" {zh_name}" if zh_name else ""
+    title_name = f" {format_name_tv_link(ticker, zh_name)}" if zh_name else ""
 
     line1 = f"{format_ticker_link(ticker)}{title_name} {format_price_chg(s['close'], s['pct_chg'])}"
 
