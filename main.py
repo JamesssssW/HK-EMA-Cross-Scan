@@ -15,7 +15,7 @@ import requests
 import yfinance as yf
 from yfinance import EquityQuery
 
-from hk_names import HK_ZH_NAMES
+from hk_names import HK_ZH_NAMES, translate_industry
 
 # ================= 港股 1D 模式與強制測試開關 =================
 SCAN_MODE = "1d"
@@ -568,18 +568,84 @@ def enrich_signals_with_industry(
         print(f"{MODE_TAG} 細分行業按需補查完成：今次新查詢 {api_lookups} 隻（其餘命中快取或為 ETF）。")
 
 
+def has_cjk(text: str) -> bool:
+    return bool(re.search(r"[\u4e00-\u9fff]", text or ""))
+
+
+def fetch_zh_stock_name(ticker: str) -> str:
+    """透過 Yahoo Finance zh-Hant-HK 搜尋介面取得港股官方繁體中文名"""
+    url = f"https://query1.finance.yahoo.com/v1/finance/search?q={quote(ticker, safe='')}&lang=zh-Hant-HK&region=HK"
+    resp = requests.get(
+        url,
+        headers={"User-Agent": "Mozilla/5.0 (compatible; HKEMACrossBot/1.0)"},
+        timeout=10,
+    )
+    resp.raise_for_status()
+    quotes = resp.json().get("quotes") or []
+    match = next((q for q in quotes if str(q.get("symbol", "")).upper() == ticker.upper()), None)
+    if not match and quotes:
+        match = quotes[0]
+    if not match:
+        return ""
+    for field in ("longname", "shortname"):
+        cand = str(match.get(field) or "").strip()
+        if cand and has_cjk(cand):
+            return cand
+    return ""
+
+
+def enrich_signals_with_zh_names(
+    signals: list[dict],
+    name_cache: dict[str, str],
+) -> None:
+    """針對達標／預覽港股按需補查繁體中文名，優先讀內建表與本地快取"""
+    if not signals:
+        return
+
+    api_lookups = 0
+    for s in signals:
+        ticker = s["ticker"]
+        zh = HK_ZH_NAMES.get(ticker) or EXTRA_TICKERS.get(ticker) or name_cache.get(ticker, "")
+        if zh:
+            s["zh_name"] = zh
+            s["name"] = zh
+            continue
+
+        if api_lookups >= MAX_INDUSTRY_LOOKUPS:
+            s["zh_name"] = ""
+            continue
+
+        try:
+            zh = fetch_zh_stock_name(ticker)
+            s["zh_name"] = zh
+            if zh:
+                name_cache[ticker] = zh
+                s["name"] = zh
+            api_lookups += 1
+        except Exception as e:
+            print(f"[{ticker}] 補查中文股名失敗（已略過）：{e}")
+            s["zh_name"] = ""
+            api_lookups += 1
+
+        time.sleep(0.25)
+
+    if api_lookups:
+        print(f"{MODE_TAG} 港股中文名按需補查完成：今次新查詢 {api_lookups} 隻（其餘命中內建表或快取）。")
+
+
 def load_state() -> dict:
     if not STATE_FILE.exists():
-        return {"signals": {}, "last_summary_date": "", "industry_cache": {}}
+        return {"signals": {}, "last_summary_date": "", "industry_cache": {}, "name_cache": {}}
     try:
         data = json.loads(STATE_FILE.read_text(encoding="utf-8"))
         return {
             "signals": data.get("signals", {}),
             "last_summary_date": data.get("last_summary_date", ""),
             "industry_cache": data.get("industry_cache", {}),
+            "name_cache": data.get("name_cache", {}),
         }
     except (json.JSONDecodeError, OSError):
-        return {"signals": {}, "last_summary_date": "", "industry_cache": {}}
+        return {"signals": {}, "last_summary_date": "", "industry_cache": {}, "name_cache": {}}
 
 
 def save_state(state: dict) -> None:
@@ -680,7 +746,7 @@ def append_signals_to_csv(
         if s["ticker"] in EXTRA_TICKERS:
             ind_val = EXTRA_TICKERS[s["ticker"]]
         else:
-            ind_val = s.get("industry") or industry_cache.get(s["ticker"], "")
+            ind_val = translate_industry(s.get("industry") or industry_cache.get(s["ticker"], ""))
 
         sec_info = sector_metrics.get(s["sector"])
         sec_bull_pct = sec_info["bull_pct"] if sec_info else None
@@ -1031,12 +1097,16 @@ def format_stock_card(s: dict, is_buy: bool, include_sector: bool = False) -> st
     """
     手機 3 行微卡片（每行控制在 34 字元內防折行）：
     Line 1: [代號超連結] (中文簡稱)  HK$股價  升跌幅
-    Line 2: 細字副標題（英文簡稱／細分行業 · 終結 N 日前段趨勢）
+    Line 2: 細字副標題（中文細分行業 · 終結 N 日前段趨勢）
     Line 3: 高位回撤 · 20期量比 · RS
     """
     prev_label = "空頭" if is_buy else "多頭"
     ticker = s["ticker"]
-    zh_name = HK_ZH_NAMES.get(ticker) or (EXTRA_TICKERS.get(ticker) if ticker in EXTRA_TICKERS else "")
+    zh_name = (
+        s.get("zh_name")
+        or HK_ZH_NAMES.get(ticker)
+        or (EXTRA_TICKERS.get(ticker) if ticker in EXTRA_TICKERS else "")
+    )
     title_name = f" {zh_name}" if zh_name else ""
 
     line1 = f"{format_ticker_link(ticker)}{title_name} {format_price_chg(s['close'], s['pct_chg'])}"
@@ -1046,15 +1116,12 @@ def format_stock_card(s: dict, is_buy: bool, include_sector: bool = False) -> st
         sec_label = "ETF" if ticker in EXTRA_TICKERS else s["sector"]
         meta_parts.append(sec_label)
 
-    if ticker in EXTRA_TICKERS:
-        pass
-    else:
-        # 若無中文簡稱，顯示 Yahoo shortName 方便識別；否則顯示細分行業
-        fallback_label = s.get("industry") or (s.get("name", "") if not zh_name else "")
-        if not zh_name and s.get("name"):
-            fallback_label = s["name"]
-        if fallback_label:
-            meta_parts.append(truncate_text(fallback_label))
+    if ticker not in EXTRA_TICKERS:
+        ind_zh = translate_industry(s.get("industry", ""))
+        if ind_zh:
+            meta_parts.append(truncate_text(ind_zh))
+        elif not zh_name and s.get("name"):
+            meta_parts.append(truncate_text(s["name"]))
 
     meta_parts.append(f"終結 {s['prev_streak']} 日{prev_label}")
     line2 = f"-# {' · '.join(meta_parts)}"
@@ -1275,7 +1342,7 @@ def send_discord_report(
         if SHOW_FILTERED_IN_SUMMARY and filtered_buys:
             preview_items = []
             for r, rs in filtered_buys[:6]:
-                zh = HK_ZH_NAMES.get(r["ticker"], "")
+                zh = r.get("zh_name") or HK_ZH_NAMES.get(r["ticker"], "")
                 label = f"{r['ticker']} {zh}".strip() if zh else r["ticker"]
                 preview_items.append(f"{label}({'/'.join(rs)})")
             more_txt = f" 等 {len(filtered_buys)} 隻" if len(filtered_buys) > 6 else ""
@@ -1371,6 +1438,8 @@ def main() -> None:
         new_signals.append(res)
 
     enrich_signals_with_industry(new_signals, state["industry_cache"])
+    filtered_buy_preview = [r for r, _ in filtered_out if r["signal"] == "BUY"][:6]
+    enrich_signals_with_zh_names(new_signals + filtered_buy_preview, state["name_cache"])
 
     latest_bar = max(r["bar_time"] for r in results)
     latest_date = latest_bar[:10]
