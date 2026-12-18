@@ -1,0 +1,59 @@
+name: HK Weekly Backtest Report
+
+on:
+  schedule:
+    # 每逢星期六 02:30 UTC（澳門／香港時間星期六 10:30 AM，與美股回測錯開 30 分鐘）
+    - cron: "30 2 * * 6"
+  workflow_dispatch:
+    inputs:
+      lookback_days:
+        description: "回測最近幾多日（填 0 代表統計全部歷史）"
+        type: string
+        default: "90"
+
+concurrency:
+  group: hk-ema-weekly-backtest
+  cancel-in-progress: false
+
+jobs:
+  run-weekly-backtest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check Python syntax
+        run: python -m py_compile backtest_log.py
+
+      - name: Install dependencies
+        run: pip install -U -r requirements.txt
+
+      - name: Run HK weekly backtest report
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL_2: ${{ secrets.DISCORD_WEBHOOK_URL_2 }}
+          DISCORD_WEBHOOK_URL_3: ${{ secrets.DISCORD_WEBHOOK_URL_3 }}
+          DISCORD_WEBHOOK_URLS: ${{ secrets.DISCORD_WEBHOOK_URLS }}
+          DISCORD_WEBHOOK_URL_BACKTEST: ${{ secrets.DISCORD_WEBHOOK_URL_BACKTEST }}
+          DISCORD_ERROR_WEBHOOK_URL: ${{ secrets.DISCORD_ERROR_WEBHOOK_URL }}
+          BACKTEST_LOOKBACK_DAYS: ${{ github.event_name == 'workflow_dispatch' && inputs.lookback_days || '90' }}
+        run: python backtest_log.py
+
+      - name: Notify Discord on workflow failure
+        if: failure()
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_ERROR_WEBHOOK_URL: ${{ secrets.DISCORD_ERROR_WEBHOOK_URL }}
+        run: |
+          [ -f .error_alerted_backtest ] && exit 0
+          WEBHOOK="${DISCORD_ERROR_WEBHOOK_URL:-$DISCORD_WEBHOOK_URL}"
+          [ -z "$WEBHOOK" ] && exit 0
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          curl -sS -X POST "$WEBHOOK" \
+            -H "Content-Type: application/json" \
+            -d "{\"username\": \"HK EMA Backtest Bot [Error]\", \"embeds\": [{\"title\": \"🚨 [HK 1D] 週末回測 Workflow 執行失敗\", \"description\": \"🔗 [查看日誌]($RUN_URL)\", \"color\": 15158332}]}"

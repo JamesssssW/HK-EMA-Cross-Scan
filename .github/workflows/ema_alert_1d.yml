@@ -1,0 +1,89 @@
+name: HK EMA Cross Alert (1D)
+
+on:
+  # 定時排程由 HK-Stock-RS-Bot 的 Cloudflare Worker (hk-stock-rs-scheduler)
+  # 於每個港股交易日 08:40 UTC（HKT 16:40 收市後）透過 workflow_dispatch 準時觸發
+  workflow_dispatch:
+    inputs:
+      force_send:
+        description: "強制重推 Discord 報告（忽略今日已推送紀錄）"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hk-ema-cross-1d
+  cancel-in-progress: false
+
+jobs:
+  run-screener-1d:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check Python syntax
+        run: python -m py_compile main.py hk_names.py
+
+      - name: Install dependencies
+        run: pip install -U -r requirements.txt
+
+      - name: Run HK 1D screener
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL_2: ${{ secrets.DISCORD_WEBHOOK_URL_2 }}
+          DISCORD_WEBHOOK_URL_3: ${{ secrets.DISCORD_WEBHOOK_URL_3 }}
+          DISCORD_WEBHOOK_URLS: ${{ secrets.DISCORD_WEBHOOK_URLS }}
+          DISCORD_WEBHOOK_URL_1D: ${{ secrets.DISCORD_WEBHOOK_URL_1D }}
+          DISCORD_WEBHOOK_URL_1D_2: ${{ secrets.DISCORD_WEBHOOK_URL_1D_2 }}
+          DISCORD_WEBHOOK_URLS_1D: ${{ secrets.DISCORD_WEBHOOK_URLS_1D }}
+          DISCORD_ERROR_WEBHOOK_URL: ${{ secrets.DISCORD_ERROR_WEBHOOK_URL }}
+          FORCE_SEND: ${{ github.event_name == 'workflow_dispatch' && inputs.force_send || 'false' }}
+        run: python main.py
+
+      - name: Commit 1D state and log
+        run: |
+          FILES=""
+          [ -f sent_state_1d.json ] && FILES="$FILES sent_state_1d.json"
+          [ -f signals_log_1d.csv ] && FILES="$FILES signals_log_1d.csv"
+
+          if [ -n "$FILES" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add $FILES
+            if ! git diff --staged --quiet; then
+              git commit -m "chore(hk-1d): update state and signal log [skip ci]"
+              git pull --rebase
+              git push
+            fi
+          fi
+
+      - name: Notify Discord on workflow failure
+        if: failure()
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL_2: ${{ secrets.DISCORD_WEBHOOK_URL_2 }}
+          DISCORD_WEBHOOK_URL_3: ${{ secrets.DISCORD_WEBHOOK_URL_3 }}
+          DISCORD_WEBHOOK_URLS: ${{ secrets.DISCORD_WEBHOOK_URLS }}
+          DISCORD_WEBHOOK_URL_1D: ${{ secrets.DISCORD_WEBHOOK_URL_1D }}
+          DISCORD_WEBHOOK_URL_1D_2: ${{ secrets.DISCORD_WEBHOOK_URL_1D_2 }}
+          DISCORD_WEBHOOK_URLS_1D: ${{ secrets.DISCORD_WEBHOOK_URLS_1D }}
+          DISCORD_ERROR_WEBHOOK_URL: ${{ secrets.DISCORD_ERROR_WEBHOOK_URL }}
+        run: |
+          [ -f .error_alerted_1d ] && exit 0
+          RAW_HOOKS="${DISCORD_ERROR_WEBHOOK_URL:-$DISCORD_WEBHOOK_URL $DISCORD_WEBHOOK_URL_2 $DISCORD_WEBHOOK_URL_3 $DISCORD_WEBHOOK_URLS $DISCORD_WEBHOOK_URL_1D $DISCORD_WEBHOOK_URL_1D_2 $DISCORD_WEBHOOK_URLS_1D}"
+          WEBHOOKS=$(printf '%s\n' "$RAW_HOOKS" | tr ',;' '  ' | xargs)
+          [ -z "$WEBHOOKS" ] && exit 0
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          for WH in $WEBHOOKS; do
+            curl -sS -X POST "$WH" \
+              -H "Content-Type: application/json" \
+              -d "{\"username\": \"HK EMA Cross Bot [1D Error]\", \"embeds\": [{\"title\": \"🚨 [HK 1D] GitHub Actions 執行失敗\", \"description\": \"🔗 [查看日誌]($RUN_URL)\", \"color\": 15158332}]}" || true
+          done

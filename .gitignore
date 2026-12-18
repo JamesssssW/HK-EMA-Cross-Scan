@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.error_alerted_*
+.venv/
+venv/
+.DS_Store
