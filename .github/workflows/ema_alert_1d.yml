@@ -1,7 +1,7 @@
 name: HK EMA Cross Alert (1D)
 
 on:
-  # 定時排程由 HK-Stock-RS-Bot 的 Cloudflare Worker (hk-stock-rs-scheduler)
+  # 定時排程由 HK-Stock-RS-Bot 的 Cloudflare Worker (hk-market-scheduler)
   # 於每個港股交易日 08:40 UTC（HKT 16:40 收市後）透過 workflow_dispatch 準時觸發
   workflow_dispatch:
     inputs:

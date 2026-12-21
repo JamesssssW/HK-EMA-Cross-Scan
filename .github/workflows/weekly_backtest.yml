@@ -1,9 +1,7 @@
 name: HK Weekly Backtest Report
 
 on:
-  schedule:
-    # 每逢星期六 02:30 UTC（澳門／香港時間星期六 10:30 AM，與美股回測錯開 30 分鐘）
-    - cron: "30 2 * * 6"
+  # 定時排程改由 Cloudflare Worker (hk-market-scheduler，位於 HK-Stock-RS-Bot) 於週六 10:30 HKT (02:30 UTC) 透過 workflow_dispatch 觸發
   workflow_dispatch:
     inputs:
       lookback_days:
