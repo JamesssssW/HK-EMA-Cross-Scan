@@ -1,6 +1,179 @@
 {
+  "fundamental_cache": {
+    "0003.HK": {
+      "earnings_ts": 1805450400,
+      "tags": [
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    "0008.HK": {
+      "earnings_ts": 1802426400,
+      "tags": [
+        "💎質素",
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    "0066.HK": {
+      "earnings_ts": 1804759200,
+      "tags": [
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    "0270.HK": {
+      "earnings_ts": 1806573600,
+      "tags": [
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    "0290.HK": {
+      "earnings_ts": 1750766761,
+      "tags": [],
+      "updated_at": "2026-12-30"
+    },
+    "0358.HK": {
+      "earnings_ts": 1805968800,
+      "tags": [
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    "0916.HK": {
+      "earnings_ts": 1806487200,
+      "tags": [
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    "0966.HK": {
+      "earnings_ts": 1805968800,
+      "tags": [
+        "🚀成長",
+        "💎質素"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    "1681.HK": {
+      "earnings_ts": 1742962235,
+      "tags": [
+        "💎質素",
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    "1766.HK": {
+      "earnings_ts": 1805968800,
+      "tags": [
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    "1882.HK": {
+      "earnings_ts": 1805709600,
+      "tags": [
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    "2282.HK": {
+      "earnings_ts": 1805277600,
+      "tags": [
+        "💎質素",
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    "2328.HK": {
+      "earnings_ts": 1805968800,
+      "tags": [
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    "2423.HK": {
+      "earnings_ts": 1805191200,
+      "tags": [
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    "2611.HK": {
+      "earnings_ts": 1806573600,
+      "tags": [
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    "2659.HK": {
+      "earnings_ts": null,
+      "tags": [],
+      "updated_at": "2026-12-30"
+    },
+    "2696.HK": {
+      "earnings_ts": 1742812872,
+      "tags": [
+        "💎質素"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    "3296.HK": {
+      "earnings_ts": null,
+      "tags": [
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    "3958.HK": {
+      "earnings_ts": 1746010740,
+      "tags": [
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    "6030.HK": {
+      "earnings_ts": 1805968800,
+      "tags": [
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    "6821.HK": {
+      "earnings_ts": 1745578740,
+      "tags": [
+        "🚀成長",
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    "6823.HK": {
+      "earnings_ts": 1802340000,
+      "tags": [
+        "💎質素",
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    "9856.HK": {
+      "earnings_ts": null,
+      "tags": [
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    "9927.HK": {
+      "earnings_ts": null,
+      "tags": [
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-30"
+    }
+  },
   "industry_cache": {
     "0003.HK": "Utilities - Regulated Gas",
+    "0008.HK": "Telecom Services",
     "0013.HK": "Drug Manufacturers - Specialty & Generic",
     "0038.HK": "Farm & Heavy Construction Machinery",
     "0066.HK": "Railroads",
@@ -165,6 +338,7 @@
     "6806.HK": "Capital Markets",
     "6809.HK": "Semiconductors",
     "6821.HK": "Biotechnology",
+    "6823.HK": "Telecom Services",
     "6855.HK": "Biotechnology",
     "6869.HK": "Communication Equipment",
     "6887.HK": "Drug Manufacturers - Specialty & Generic",
@@ -194,6 +368,7 @@
   },
   "last_summary_date": "2026-12-29",
   "name_cache": {
+    "0008.HK": "電訊盈科",
     "0013.HK": "和黃醫藥",
     "0038.HK": "第一拖拉機股份",
     "0068.HK": "群核科技",
@@ -295,6 +470,7 @@
     "6806.HK": "申萬宏源",
     "6809.HK": "瀾起科技",
     "6821.HK": "凱萊英",
+    "6823.HK": "香港電訊－ＳＳ",
     "6855.HK": "亞盛醫藥",
     "6887.HK": "東陽光藥",
     "6951.HK": "三環集團",
@@ -314,6 +490,7 @@
   },
   "signals": {
     "0003.HK": "2026-12-29|BUY",
+    "0008.HK": "2026-12-29|BUY",
     "0013.HK": "2026-12-18|SELL",
     "0038.HK": "2026-12-23|BUY",
     "0066.HK": "2026-12-29|BUY",
@@ -480,6 +657,7 @@
     "6806.HK": "2026-12-29|BUY",
     "6809.HK": "2026-12-24|SELL",
     "6821.HK": "2026-12-29|SELL",
+    "6823.HK": "2026-12-29|BUY",
     "6855.HK": "2026-12-24|SELL",
     "6869.HK": "2026-12-24|SELL",
     "6887.HK": "2026-12-29|BUY",
