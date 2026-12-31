@@ -341,13 +341,22 @@ def screen_hk_universe_with_sectors() -> tuple[list[str], dict[str, str], dict[s
         try:
             while fetched_in_sector < MAX_PER_SECTOR:
                 req_size = min(page_size, MAX_PER_SECTOR - fetched_in_sector)
-                resp = yf.screen(
-                    query,
-                    offset=offset,
-                    size=req_size,
-                    sortField="intradaymarketcap",
-                    sortAsc=False,
-                )
+                resp = None
+                for attempt in range(1, 3):
+                    try:
+                        resp = yf.screen(
+                            query,
+                            offset=offset,
+                            size=req_size,
+                            sortField="intradaymarketcap",
+                            sortAsc=False,
+                        )
+                        break
+                    except Exception:
+                        if attempt >= 2:
+                            raise
+                        time.sleep(2.5)
+                resp = resp or {}
                 quotes = resp.get("quotes") or []
                 total = resp.get("total", 0)
                 if not quotes:
@@ -779,7 +788,7 @@ def enrich_signals_with_zh_names(
 
 def load_state() -> dict:
     if not STATE_FILE.exists():
-        return {"signals": {}, "last_summary_date": "", "industry_cache": {}, "name_cache": {}, "fundamental_cache": {}}
+        return {"signals": {}, "last_summary_date": "", "industry_cache": {}, "name_cache": {}, "fundamental_cache": {}, "universe_cache": {}}
     try:
         data = json.loads(STATE_FILE.read_text(encoding="utf-8"))
         return {
@@ -788,9 +797,10 @@ def load_state() -> dict:
             "industry_cache": data.get("industry_cache", {}),
             "name_cache": data.get("name_cache", {}),
             "fundamental_cache": data.get("fundamental_cache", {}),
+            "universe_cache": data.get("universe_cache", {}),
         }
     except (json.JSONDecodeError, OSError):
-        return {"signals": {}, "last_summary_date": "", "industry_cache": {}, "name_cache": {}, "fundamental_cache": {}}
+        return {"signals": {}, "last_summary_date": "", "industry_cache": {}, "name_cache": {}, "fundamental_cache": {}, "universe_cache": {}}
 
 
 def save_state(state: dict) -> None:
@@ -1795,8 +1805,26 @@ def main() -> None:
     )
     state = load_state()
     tickers, sector_map, name_map, screen_errors = screen_hk_universe_with_sectors()
-    if len(tickers) <= len(EXTRA_TICKERS):
-        raise RuntimeError("11 大板塊預篩均未搵到符合條件嘅港股，請檢查篩選門檻或 Yahoo 連線狀態。")
+    if len(tickers) > len(EXTRA_TICKERS):
+        state["universe_cache"] = {
+            "tickers": tickers,
+            "sector_map": sector_map,
+            "name_map": name_map,
+            "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        }
+    else:
+        cached_u = state.get("universe_cache") or {}
+        cached_tickers = cached_u.get("tickers") or []
+        if len(cached_tickers) > len(EXTRA_TICKERS):
+            tickers = list(cached_tickers)
+            sector_map = dict(cached_u.get("sector_map") or {})
+            name_map = dict(cached_u.get("name_map") or {})
+            updated_at = cached_u.get("updated_at", "未知日期")
+            msg = f"Yahoo 板塊預篩暫時異常，已自動啟用快取股票池（{updated_at}，共 {len(tickers)} 隻）照常掃描"
+            print(f"{MODE_TAG} [WARN] {msg}", file=sys.stderr)
+            screen_errors = [f"**股票池備援**：{msg}"]
+        else:
+            raise RuntimeError("11 大板塊預篩均未搵到符合條件嘅港股，且無可用快取股票池，請檢查 Yahoo 連線狀態。")
 
     data_map, ticker_errors = fetch_batch_with_fallback(tickers, period=PERIOD, interval=INTERVAL)
     all_errors = [*screen_errors, *ticker_errors]
