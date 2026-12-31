@@ -22,6 +22,13 @@
       ],
       "updated_at": "2026-12-30"
     },
+    "0068.HK": {
+      "earnings_ts": null,
+      "tags": [
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-31"
+    },
     "0270.HK": {
       "earnings_ts": 1806573600,
       "tags": [
@@ -55,6 +62,16 @@
         "💎質素"
       ],
       "updated_at": "2026-12-30"
+    },
+    "1055.HK": {
+      "earnings_ts": 1806400800,
+      "tags": [],
+      "updated_at": "2026-12-31"
+    },
+    "1384.HK": {
+      "earnings_ts": null,
+      "tags": [],
+      "updated_at": "2026-12-31"
     },
     "1681.HK": {
       "earnings_ts": 1742962235,
@@ -100,12 +117,29 @@
       ],
       "updated_at": "2026-12-30"
     },
+    "2513.HK": {
+      "earnings_ts": null,
+      "tags": [],
+      "updated_at": "2026-12-31"
+    },
+    "2595.HK": {
+      "earnings_ts": null,
+      "tags": [],
+      "updated_at": "2026-12-31"
+    },
     "2611.HK": {
       "earnings_ts": 1806573600,
       "tags": [
         "💰價值/高息"
       ],
       "updated_at": "2026-12-30"
+    },
+    "2648.HK": {
+      "earnings_ts": null,
+      "tags": [
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-31"
     },
     "2659.HK": {
       "earnings_ts": null,
@@ -119,12 +153,42 @@
       ],
       "updated_at": "2026-12-30"
     },
+    "2899.HK": {
+      "earnings_ts": 1805968800,
+      "tags": [
+        "💎質素",
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-31"
+    },
     "3296.HK": {
       "earnings_ts": null,
       "tags": [
         "💰價值/高息"
       ],
       "updated_at": "2026-12-30"
+    },
+    "3323.HK": {
+      "earnings_ts": 1806400800,
+      "tags": [
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-31"
+    },
+    "3866.HK": {
+      "earnings_ts": 1756205940,
+      "tags": [
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-31"
+    },
+    "3939.HK": {
+      "earnings_ts": 1742421869,
+      "tags": [
+        "🚀成長",
+        "💎質素"
+      ],
+      "updated_at": "2026-12-31"
     },
     "3958.HK": {
       "earnings_ts": 1746010740,
@@ -139,6 +203,18 @@
         "💰價值/高息"
       ],
       "updated_at": "2026-12-30"
+    },
+    "6186.HK": {
+      "earnings_ts": 1805968800,
+      "tags": [
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-31"
+    },
+    "6810.HK": {
+      "earnings_ts": null,
+      "tags": [],
+      "updated_at": "2026-12-31"
     },
     "6821.HK": {
       "earnings_ts": 1745578740,
@@ -156,6 +232,14 @@
       ],
       "updated_at": "2026-12-30"
     },
+    "9696.HK": {
+      "earnings_ts": 1756551540,
+      "tags": [
+        "🚀成長",
+        "💎質素"
+      ],
+      "updated_at": "2026-12-31"
+    },
     "9856.HK": {
       "earnings_ts": null,
       "tags": [
@@ -163,12 +247,24 @@
       ],
       "updated_at": "2026-12-30"
     },
+    "9887.HK": {
+      "earnings_ts": null,
+      "tags": [],
+      "updated_at": "2026-12-31"
+    },
     "9927.HK": {
       "earnings_ts": null,
       "tags": [
         "💰價值/高息"
       ],
       "updated_at": "2026-12-30"
+    },
+    "9973.HK": {
+      "earnings_ts": null,
+      "tags": [
+        "💰價值/高息"
+      ],
+      "updated_at": "2026-12-31"
     }
   },
   "industry_cache": {
@@ -216,6 +312,7 @@
     "0960.HK": "Real Estate - Development",
     "0966.HK": "Insurance - Life",
     "0998.HK": "Banks - Regional",
+    "1055.HK": "Airlines",
     "1088.HK": "Thermal Coal",
     "1093.HK": "Drug Manufacturers - General",
     "1113.HK": "Real Estate - Development",
@@ -230,6 +327,7 @@
     "1336.HK": "Insurance - Life",
     "1339.HK": "Insurance - Property & Casualty",
     "1377.HK": "Electronic Components",
+    "1384.HK": "Software - Application",
     "1385.HK": "Semiconductors",
     "1398.HK": "Banks - Diversified",
     "1415.HK": "Electronic Components",
@@ -280,14 +378,17 @@
     "2465.HK": "Specialty Chemicals",
     "2476.HK": "Electronic Components",
     "2510.HK": "Marine Shipping",
+    "2513.HK": "Software - Infrastructure",
     "2533.HK": "Semiconductors",
     "2546.HK": "Other Industrial Metals & Mining",
     "2577.HK": "Semiconductors",
     "2586.HK": "Software - Infrastructure",
+    "2595.HK": "Biotechnology",
     "2611.HK": "Capital Markets",
     "2617.HK": "Biotechnology",
     "2628.HK": "Insurance - Life",
     "2631.HK": "Semiconductor Equipment & Materials",
+    "2648.HK": "Packaged Foods",
     "2659.HK": "Biotechnology",
     "2696.HK": "Biotechnology",
     "2714.HK": "Farm Products",
@@ -316,6 +417,7 @@
     "3900.HK": "Real Estate - Development",
     "3931.HK": "Electrical Equipment & Parts",
     "3933.HK": "Drug Manufacturers - Specialty & Generic",
+    "3939.HK": "Gold",
     "3958.HK": "Capital Markets",
     "3968.HK": "Banks - Regional",
     "3986.HK": "Semiconductors",
@@ -330,6 +432,7 @@
     "6166.HK": "Communication Equipment",
     "6181.HK": "Luxury Goods",
     "6185.HK": "Drug Manufacturers - Specialty & Generic",
+    "6186.HK": "Packaged Foods",
     "6600.HK": "Computer Hardware",
     "6613.HK": "Electronic Components",
     "6675.HK": "Semiconductors",
@@ -337,6 +440,7 @@
     "6731.HK": "Computer Hardware",
     "6806.HK": "Capital Markets",
     "6809.HK": "Semiconductors",
+    "6810.HK": "Computer Hardware",
     "6821.HK": "Biotechnology",
     "6823.HK": "Telecom Services",
     "6855.HK": "Biotechnology",
@@ -353,6 +457,7 @@
     "9688.HK": "Biotechnology",
     "9696.HK": "Specialty Chemicals",
     "9856.HK": "Communication Equipment",
+    "9887.HK": "Biotechnology",
     "9888.HK": "Internet Content & Information",
     "9896.HK": "Specialty Retail",
     "9900.HK": "Engineering & Construction",
@@ -361,12 +466,13 @@
     "9926.HK": "Biotechnology",
     "9927.HK": "Auto Manufacturers",
     "9969.HK": "Biotechnology",
+    "9973.HK": "Auto Manufacturers",
     "9976.HK": "Computer Hardware",
     "9987.HK": "Restaurants",
     "9988.HK": "Internet Retail",
     "9995.HK": "Biotechnology"
   },
-  "last_summary_date": "2026-12-29",
+  "last_summary_date": "2026-12-31",
   "name_cache": {
     "0008.HK": "電訊盈科",
     "0013.HK": "和黃醫藥",
@@ -392,12 +498,14 @@
     "0819.HK": "天能動力",
     "0868.HK": "信義玻璃",
     "0998.HK": "中信銀行",
+    "1081.HK": "大金重工",
     "1138.HK": "中遠海能",
     "1199.HK": "中遠海運港口",
     "1258.HK": "中國有色礦業",
     "1276.HK": "恆瑞醫藥",
     "1339.HK": "中國人民保險集團",
     "1377.HK": "鼎泰高科",
+    "1384.HK": "滴普科技",
     "1385.HK": "上海復旦",
     "1440.HK": "應星控股（新）",
     "1511.HK": "馭勢科技",
@@ -428,11 +536,14 @@
     "2465.HK": "龍蟠科技",
     "2476.HK": "勝宏科技",
     "2510.HK": "德翔海運",
+    "2513.HK": "智譜",
     "2546.HK": "智匯礦業",
     "2577.HK": "英諾賽科",
     "2586.HK": "多點數智",
+    "2595.HK": "勁方醫藥－Ｂ",
     "2617.HK": "藥捷安康－Ｂ",
     "2631.HK": "天岳先進",
+    "2648.HK": "安井食品",
     "2659.HK": "寶濟藥業－Ｂ",
     "2696.HK": "復宏漢霖",
     "2714.HK": "牧原股份",
@@ -454,6 +565,7 @@
     "3866.HK": "青島銀行",
     "3931.HK": "中創新航",
     "3933.HK": "聯邦制藥",
+    "3939.HK": "萬國黃金集團",
     "3958.HK": "東方證券",
     "3986.HK": "兆易創新",
     "6031.HK": "三一重工",
@@ -463,12 +575,14 @@
     "6082.HK": "壁仞科技",
     "6166.HK": "劍橋科技",
     "6185.HK": "康希諾生物",
+    "6186.HK": "中國飛鶴",
     "6600.HK": "臥安機器人",
     "6613.HK": "藍思科技",
     "6693.HK": "赤峰黃金",
     "6731.HK": "本末科技",
     "6806.HK": "申萬宏源",
     "6809.HK": "瀾起科技",
+    "6810.HK": "商米科技－Ｗ",
     "6821.HK": "凱萊英",
     "6823.HK": "香港電訊－ＳＳ",
     "6855.HK": "亞盛醫藥",
@@ -481,11 +595,13 @@
     "9630.HK": "芯碁微裝",
     "9678.HK": "雲知聲",
     "9856.HK": "納真科技",
+    "9887.HK": "維立志博－Ｂ",
     "9900.HK": "智雲科技建設",
     "9903.HK": "天數智芯",
     "9911.HK": "赤子城科技",
     "9927.HK": "賽力斯",
     "9969.HK": "諾誠健華",
+    "9973.HK": "奇瑞汽車",
     "9976.HK": "江波龍"
   },
   "signals": {
@@ -494,7 +610,7 @@
     "0013.HK": "2026-12-18|SELL",
     "0038.HK": "2026-12-23|BUY",
     "0066.HK": "2026-12-29|BUY",
-    "0068.HK": "2026-12-22|BUY",
+    "0068.HK": "2026-12-31|SELL",
     "0101.HK": "2026-12-28|BUY",
     "0123.HK": "2026-12-29|SELL",
     "0142.HK": "2026-12-24|BUY",
@@ -533,6 +649,7 @@
     "0960.HK": "2026-12-22|SELL",
     "0966.HK": "2026-12-29|BUY",
     "0998.HK": "2026-12-22|BUY",
+    "1055.HK": "2026-12-31|SELL",
     "1088.HK": "2026-12-17|BUY",
     "1093.HK": "2026-12-22|SELL",
     "1113.HK": "2026-12-23|BUY",
@@ -547,6 +664,7 @@
     "1336.HK": "2026-12-24|BUY",
     "1339.HK": "2026-12-24|BUY",
     "1377.HK": "2026-12-23|SELL",
+    "1384.HK": "2026-12-31|SELL",
     "1385.HK": "2026-12-24|SELL",
     "1398.HK": "2026-12-22|BUY",
     "1415.HK": "2026-12-22|SELL",
@@ -597,14 +715,17 @@
     "2465.HK": "2026-12-24|SELL",
     "2476.HK": "2026-12-24|SELL",
     "2510.HK": "2026-12-24|BUY",
+    "2513.HK": "2026-12-31|SELL",
     "2533.HK": "2026-12-23|SELL",
     "2546.HK": "2026-12-22|SELL",
     "2577.HK": "2026-12-18|SELL",
     "2586.HK": "2026-12-18|SELL",
+    "2595.HK": "2026-12-31|SELL",
     "2611.HK": "2026-12-29|BUY",
     "2617.HK": "2026-12-18|SELL",
     "2628.HK": "2026-12-17|SELL",
     "2631.HK": "2026-12-24|SELL",
+    "2648.HK": "2026-12-31|SELL",
     "2659.HK": "2026-12-29|BUY",
     "2696.HK": "2026-12-29|SELL",
     "2714.HK": "2026-12-18|SELL",
@@ -612,14 +733,14 @@
     "2768.HK": "2026-12-24|SELL",
     "2800.HK": "2026-12-29|BUY",
     "2840.HK": "2026-12-28|SELL",
-    "2899.HK": "2026-12-23|SELL",
+    "2899.HK": "2026-12-31|BUY",
     "3200.HK": "2026-12-22|SELL",
     "3223.HK": "2026-12-24|SELL",
     "3288.HK": "2026-12-24|SELL",
     "3296.HK": "2026-12-29|SELL",
     "3306.HK": "2026-12-22|BUY",
     "3310.HK": "2026-12-22|SELL",
-    "3323.HK": "2026-12-28|SELL",
+    "3323.HK": "2026-12-31|BUY",
     "3328.HK": "2026-12-24|BUY",
     "3330.HK": "2026-12-24|SELL",
     "3396.HK": "2026-12-22|SELL",
@@ -629,12 +750,13 @@
     "3696.HK": "2026-12-23|SELL",
     "3750.HK": "2026-12-29|BUY",
     "3858.HK": "2026-12-18|SELL",
-    "3866.HK": "2026-12-22|SELL",
+    "3866.HK": "2026-12-31|BUY",
     "3888.HK": "2026-12-24|SELL",
     "3896.HK": "2026-12-28|SELL",
     "3900.HK": "2026-12-28|SELL",
     "3931.HK": "2026-12-24|BUY",
     "3933.HK": "2026-12-24|SELL",
+    "3939.HK": "2026-12-31|SELL",
     "3958.HK": "2026-12-29|SELL",
     "3968.HK": "2026-12-22|BUY",
     "3986.HK": "2026-12-23|SELL",
@@ -649,6 +771,7 @@
     "6166.HK": "2026-12-22|SELL",
     "6181.HK": "2026-12-23|SELL",
     "6185.HK": "2026-12-24|SELL",
+    "6186.HK": "2026-12-31|SELL",
     "6600.HK": "2026-12-24|SELL",
     "6613.HK": "2026-12-28|SELL",
     "6675.HK": "2026-12-18|SELL",
@@ -656,6 +779,7 @@
     "6731.HK": "2026-12-17|SELL",
     "6806.HK": "2026-12-29|BUY",
     "6809.HK": "2026-12-24|SELL",
+    "6810.HK": "2026-12-31|SELL",
     "6821.HK": "2026-12-29|SELL",
     "6823.HK": "2026-12-29|BUY",
     "6855.HK": "2026-12-24|SELL",
@@ -670,8 +794,9 @@
     "9630.HK": "2026-12-22|SELL",
     "9678.HK": "2026-12-17|SELL",
     "9688.HK": "2026-12-28|SELL",
-    "9696.HK": "2026-12-24|SELL",
+    "9696.HK": "2026-12-31|BUY",
     "9856.HK": "2026-12-29|SELL",
+    "9887.HK": "2026-12-31|SELL",
     "9888.HK": "2026-12-24|SELL",
     "9896.HK": "2026-12-18|SELL",
     "9900.HK": "2026-12-18|BUY",
@@ -680,6 +805,7 @@
     "9926.HK": "2026-12-28|SELL",
     "9927.HK": "2026-12-29|SELL",
     "9969.HK": "2026-12-23|SELL",
+    "9973.HK": "2026-12-31|SELL",
     "9976.HK": "2026-12-18|SELL",
     "9987.HK": "2026-12-29|BUY",
     "9988.HK": "2026-12-18|SELL",
